@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — The Aurelia</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ================= LOGIN GATE ================= -->
+<div class="admin-login" data-admin-login>
+  <div class="form-card auth-card">
+    <a href="index.html" class="brand" style="display:inline-block;margin-bottom:16px;">Aurelia<span>.</span></a>
+    <h1 style="font-size:2.6rem;">Admin Sign In</h1>
+    <p class="text-mute" style="margin-bottom:20px;">Authorised staff only.</p>
+    <form class="form-grid">
+      <div class="field-group">
+        <label for="a-user">Username</label>
+        <input type="text" id="a-user" name="username" required>
+      </div>
+      <div class="field-group">
+        <label for="a-pass">Password</label>
+        <input type="password" id="a-pass" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+    <p class="hint">Demo credentials — username: <strong>admin</strong> &middot; password: <strong>aurelia2026</strong></p>
+  </div>
+</div>
+
+<!-- ================= DASHBOARD SHELL ================= -->
+<div class="admin-shell" style="display:none;">
+
+  <aside class="admin-sidebar">
+    <div class="brand">A<span>.</span></div>
+    <nav class="admin-nav">
+      <button data-view="view-overview" class="active" title="Overview">&#128202;</button>
+      <button data-view="view-rooms" title="Rooms">&#128716;</button>
+      <button data-view="view-bookings" title="Bookings">&#128197;</button>
+      <button data-view="view-customers" title="Customers">&#128101;</button>
+    </nav>
+    <a href="index.html" class="admin-logout" title="View Site">&#127968;</a>
+    <button class="admin-logout" data-admin-logout title="Log Out" style="margin-top:12px;">&#9099;</button>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- Overview -->
+    <section class="admin-view active" id="view-overview">
+      <div class="admin-topbar">
+        <div>
+          <h1>Dashboard Overview</h1>
+          <span class="sub">A quick read on how The Aurelia is doing today.</span>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">&#9789;</button>
+      </div>
+
+      <div class="stat-cards" data-stat-cards></div>
+
+      <div class="admin-grid">
+        <div class="panel">
+          <h3>Bookings by Month</h3>
+          <div class="bar-chart-wrap">
+            <div class="bar-chart" data-bookings-chart></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Room Occupancy</h3>
+          <div class="donut-wrap">
+            <div class="donut" data-occupancy-donut data-pct="0"></div>
+            <div>
+              <p class="text-mute" style="font-size:1.3rem;">Share of rooms currently marked as booked across the property.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms -->
+    <section class="admin-view" id="view-rooms">
+      <div class="admin-topbar">
+        <div>
+          <h1>Manage Rooms</h1>
+          <span class="sub">Add, edit, or remove room listings.</span>
+        </div>
+        <button class="btn btn-gold" data-add-room-btn>+ Add Room</button>
+      </div>
+      <div class="panel">
+        <div class="table-wrap" data-rooms-table>
+          <table class="admin-table">
+            <thead><tr><th>Photo</th><th>Name</th><th>Type</th><th>Price</th><th>Capacity</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookings -->
+    <section class="admin-view" id="view-bookings">
+      <div class="admin-topbar">
+        <div>
+          <h1>All Bookings</h1>
+          <span class="sub">Update statuses or remove cancelled records.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap" data-bookings-table>
+          <table class="admin-table">
+            <thead><tr><th>Code</th><th>Guest</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customers -->
+    <section class="admin-view" id="view-customers">
+      <div class="admin-topbar">
+        <div>
+          <h1>Customers</h1>
+          <span class="sub">Derived from booking records.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap" data-customers-table>
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Total Spend</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Add / Edit Room Modal -->
+<div class="modal-overlay" id="room-modal">
+  <div class="modal" style="max-width:560px;">
+    <button class="close-modal" data-close-modal aria-label="Close">&times;</button>
+    <h3 data-room-modal-title>Add New Room</h3>
+    <form class="form-grid" data-room-form novalidate style="margin-top:16px;">
+      <div class="two-col">
+        <div class="field-group">
+          <label for="r-name">Room Name <span class="req">*</span></label>
+          <input type="text" id="r-name" name="name">
+          <span class="error-msg" data-error-for="name"></span>
+        </div>
+        <div class="field-group">
+          <label for="r-type">Type <span class="req">*</span></label>
+          <select id="r-type" name="type">
+            <option value="Classic">Classic</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Suite">Suite</option>
+            <option value="Penthouse">Penthouse</option>
+          </select>
+          <span class="error-msg" data-error-for="type"></span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="r-price">Price / Night <span class="req">*</span></label>
+          <input type="number" id="r-price" name="price" min="1">
+          <span class="error-msg" data-error-for="price"></span>
+        </div>
+        <div class="field-group">
+          <label for="r-capacity">Capacity <span class="req">*</span></label>
+          <input type="number" id="r-capacity" name="capacity" min="1">
+          <span class="error-msg" data-error-for="capacity"></span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="r-size">Size (m&sup2;) <span class="req">*</span></label>
+          <input type="number" id="r-size" name="size" min="1">
+          <span class="error-msg" data-error-for="size"></span>
+        </div>
+        <div class="field-group">
+          <label for="r-bed">Bed Configuration</label>
+          <input type="text" id="r-bed" name="bed" placeholder="1 King Bed">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="r-image">Image URL</label>
+        <input type="url" id="r-image" name="image" placeholder="https://&hellip;">
+      </div>
+      <div class="field-group">
+        <label for="r-amenities">Amenities (comma separated)</label>
+        <input type="text" id="r-amenities" name="amenities" placeholder="Free WiFi, Mini Bar, Balcony">
+      </div>
+      <div class="field-group">
+        <label for="r-description">Description <span class="req">*</span></label>
+        <textarea id="r-description" name="description" rows="3"></textarea>
+        <span class="error-msg" data-error-for="description"></span>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;font-size:1.4rem;">
+        <input type="checkbox" name="available" checked style="width:auto;"> Available for booking
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Save Room</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

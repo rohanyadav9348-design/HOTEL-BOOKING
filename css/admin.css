@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Admin Dashboard styles
+   ========================================================================== */
+
+.admin-body{ background: var(--parchment-dim); min-height: 100vh; }
+
+.admin-shell{ display: flex; min-height: 100vh; }
+
+.admin-sidebar{
+  width: 76px; background: var(--ink); color: var(--text-cream);
+  display: flex; flex-direction: column; align-items: center; padding-block: var(--space-3);
+  position: fixed; inset-block: 0 0; left: 0; z-index: 300;
+}
+.admin-sidebar .brand{ color: var(--text-cream); font-size: 1.6rem; margin-bottom: var(--space-5); text-align: center; }
+.admin-sidebar .brand span{ color: var(--gold); }
+.admin-nav{ display: flex; flex-direction: column; gap: var(--space-3); flex:1; }
+.admin-nav button{
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--text-mute-dark);
+  font-size: 1.9rem; transition: var(--transition);
+}
+.admin-nav button.active, .admin-nav button:hover{ background: var(--gold); color: var(--ink); }
+.admin-logout{ color: var(--text-mute-dark); font-size: 1.8rem; }
+.admin-logout:hover{ color: var(--danger); }
+
+.admin-main{ margin-left: 76px; flex: 1; padding: var(--space-4); width: 100%; }
+
+.admin-topbar{ display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); flex-wrap: wrap; gap: var(--space-2); }
+.admin-topbar h1{ font-size: 2.8rem; }
+.admin-topbar .sub{ color: var(--text-mute-light); font-family: var(--font-mono); font-size: 1.2rem; }
+
+.admin-view{ display: none; }
+.admin-view.active{ display: block; animation: fadeIn .4s ease; }
+
+/* stat cards */
+.stat-cards{ display: grid; gap: var(--space-3); grid-template-columns: 1fr 1fr; margin-bottom: var(--space-5); }
+.stat-card{
+  background: var(--parchment); border: 1px solid var(--parchment-dim); padding: var(--space-3);
+  display: flex; flex-direction: column; gap: var(--space-1); position: relative; overflow: hidden;
+}
+.stat-card::before{ content:''; position:absolute; top:0; left:0; width:4px; height:100%; background: var(--gold); }
+.stat-card .label{ font-family: var(--font-mono); font-size: 1.1rem; text-transform: uppercase; color: var(--text-mute-light); }
+.stat-card .value{ font-family: var(--font-display); font-size: 3.2rem; }
+.stat-card .delta{ font-size: 1.2rem; font-family: var(--font-mono); }
+.stat-card .delta.up{ color: var(--success); }
+.stat-card .delta.down{ color: var(--danger); }
+
+.admin-grid{ display: grid; gap: var(--space-4); grid-template-columns: 1fr; margin-bottom: var(--space-5); }
+
+.panel{ background: var(--parchment); border: 1px solid var(--parchment-dim); padding: var(--space-3); }
+.panel h3{ font-size: 1.9rem; margin-bottom: var(--space-3); }
+
+/* simple canvas-free bar chart made of divs */
+.bar-chart{ display: flex; align-items: flex-end; gap: var(--space-2); height: 200px; }
+.bar-chart .bar{ flex: 1; background: linear-gradient(180deg, var(--gold-soft), var(--gold)); position: relative; min-height: 4px; transition: height 1s cubic-bezier(.4,0,.2,1); }
+.bar-chart .bar span{ position: absolute; bottom: -24px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 1rem; color: var(--text-mute-light); }
+.bar-chart-wrap{ padding-bottom: 24px; }
+
+/* occupancy donut (signature admin element) */
+.donut-wrap{ display: flex; align-items: center; gap: var(--space-3); }
+.donut{ width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.donut::before{ content: attr(data-pct) '%'; font-family: var(--font-mono); font-size: 1.8rem; }
+
+/* tables */
+.table-wrap{ overflow-x: auto; }
+table.admin-table{ width: 100%; border-collapse: collapse; font-size: 1.35rem; min-width: 600px; }
+table.admin-table th{ text-align: left; font-family: var(--font-mono); text-transform: uppercase; font-size: 1.05rem; color: var(--text-mute-light); padding: 1rem; border-bottom: 2px solid var(--parchment-dim); }
+table.admin-table td{ padding: 1.2rem 1rem; border-bottom: 1px solid var(--parchment-dim); vertical-align: middle; }
+table.admin-table tr:hover td{ background: var(--parchment-dim); }
+.table-toolbar{ display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2); }
+.row-actions{ display: flex; gap: var(--space-1); }
+.row-actions button{ width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--parchment-dim); }
+.row-actions button:hover{ background: var(--gold); }
+.status-pill{ font-family: var(--font-mono); font-size: 1.05rem; text-transform: uppercase; padding: .4rem .9rem; border-radius: 20px; }
+.status-pill.confirmed{ background: rgba(76,122,90,.15); color: var(--success); }
+.status-pill.pending{ background: rgba(198,160,92,.18); color: #93712f; }
+.status-pill.cancelled{ background: rgba(166,66,59,.15); color: var(--danger); }
+
+/* admin login gate */
+.admin-login{ min-height: 100vh; display: grid; place-items: center; background: var(--ink); padding: var(--space-3); }
+.admin-login .form-card{ max-width: 400px; width: 100%; }
+.admin-login .hint{ font-family: var(--font-mono); font-size: 1.15rem; color: var(--text-mute-light); margin-top: var(--space-2); }
+
+@media (min-width: 640px){
+  .stat-cards{ grid-template-columns: repeat(4,1fr); }
+}
+@media (min-width: 960px){
+  .admin-grid{ grid-template-columns: 2fr 1fr; }
+}

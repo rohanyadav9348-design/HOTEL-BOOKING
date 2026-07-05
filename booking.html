@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Room — The Aurelia</title>
+<meta name="description" content="Book your stay at The Aurelia. Select your dates, guests, and room to receive instant confirmation.">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">Aurelia<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">&#9789;</button>
+      <span data-auth-slot><a href="login.html" class="btn btn-outline btn-sm">Login</a></span>
+      <button class="hamburger nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <button class="close-menu" aria-label="Close menu">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="rooms.html">Rooms</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html">Login</a>
+</div>
+
+<section class="page-header">
+  <div class="container">
+    <span class="breadcrumb">Home / Booking</span>
+    <h1>Complete Your Booking</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:flex-start;">
+
+    <form class="form-card form-grid" data-booking-form novalidate>
+      <h2 style="font-size:2.4rem;">Guest &amp; Stay Details</h2>
+
+      <div class="field-group">
+        <label for="b-room">Room <span class="req">*</span></label>
+        <select id="b-room" name="roomId"><option value="">Loading rooms&hellip;</option></select>
+        <span class="error-msg" data-error-for="roomId"></span>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label for="b-checkin">Check-in <span class="req">*</span></label>
+          <input type="date" id="b-checkin" name="checkIn">
+          <span class="error-msg" data-error-for="checkIn"></span>
+        </div>
+        <div class="field-group">
+          <label for="b-checkout">Check-out <span class="req">*</span></label>
+          <input type="date" id="b-checkout" name="checkOut">
+          <span class="error-msg" data-error-for="checkOut"></span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="b-guests">Number of Guests <span class="req">*</span></label>
+        <input type="number" id="b-guests" name="guests" min="1" max="10" value="2">
+        <span class="error-msg" data-error-for="guests"></span>
+      </div>
+
+      <div class="rule"><span></span></div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label for="b-name">Full Name <span class="req">*</span></label>
+          <input type="text" id="b-name" name="fullName" placeholder="Jordan Blake">
+          <span class="error-msg" data-error-for="fullName"></span>
+        </div>
+        <div class="field-group">
+          <label for="b-email">Email <span class="req">*</span></label>
+          <input type="email" id="b-email" name="email" placeholder="you@example.com">
+          <span class="error-msg" data-error-for="email"></span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="b-phone">Phone <span class="req">*</span></label>
+        <input type="tel" id="b-phone" name="phone" placeholder="+1 555 123 4567">
+        <span class="error-msg" data-error-for="phone"></span>
+      </div>
+
+      <div class="field-group">
+        <label for="b-requests">Special Requests</label>
+        <textarea id="b-requests" name="requests" rows="3" placeholder="Late arrival, celebration, dietary notes&hellip;"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+    </form>
+
+    <aside class="form-card" data-booking-summary style="position:sticky;top:100px;"></aside>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">This Device</span>
+      <h2 style="font-size:2.8rem;">Your Booking History</h2>
+      <p>Stored locally in this browser via <code>localStorage</code> — clear it any time.</p>
+    </div>
+    <div data-booking-history></div>
+  </div>
+</section>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" id="confirmation-modal">
+  <div class="modal">
+    <button class="close-modal" data-close-modal aria-label="Close">&times;</button>
+    <h3>Booking Confirmed</h3>
+    <div data-confirm-body></div>
+    <button class="btn btn-primary btn-block" data-close-modal style="margin-top:16px;">Done</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> The Aurelia Hotel. All rights reserved.</span>
+      <a href="contact.html">Get in touch</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">&#8593;</button>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/slider.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

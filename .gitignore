@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Node (in case tooling is added later)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Build output (if a bundler is introduced later)
+dist/
+build/
+
+# Env files
+.env
+.env.local
+
+# Logs
+*.log

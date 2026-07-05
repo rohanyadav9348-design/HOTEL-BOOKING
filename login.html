@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — The Aurelia</title>
+<meta name="description" content="Log in to your Aurelia account to manage your bookings.">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card fade-in-up">
+    <a href="index.html" class="brand" style="display:inline-block;margin-bottom:24px;">Aurelia<span>.</span></a>
+    <h1>Welcome back</h1>
+    <p class="text-mute" style="margin-bottom:24px;">Log in to view and manage your bookings.</p>
+
+    <form class="form-grid" data-login-form novalidate>
+      <div class="field-group">
+        <label for="l-email">Email <span class="req">*</span></label>
+        <input type="email" id="l-email" name="email" placeholder="you@example.com">
+        <span class="error-msg" data-error-for="email"></span>
+      </div>
+      <div class="field-group">
+        <label for="l-password">Password <span class="req">*</span></label>
+        <input type="password" id="l-password" name="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;">
+        <span class="error-msg" data-error-for="password"></span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="signup.html">Create one</a></p>
+    <p class="auth-switch"><a href="index.html">&larr; Back to home</a></p>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/validation.js"></script>
+<script>
+  bindFormValidation(document.querySelector('[data-login-form]'), {
+    email: [{ test: v => Validate.required(v) && Validate.email(v), message: 'Enter a valid email address.' }],
+    password: [{ test: Validate.required, message: 'Enter your password.' }]
+  }, (data) => {
+    Spinner.show();
+    HotelAPI.login(data.email, data.password).then(user => {
+      Spinner.hide();
+      localStorage.setItem(DB_KEYS.SESSION, JSON.stringify({ id: user.id, name: user.fullName, email: user.email }));
+      Toast.show(`Welcome back, ${user.fullName.split(' ')[0]}!`, 'success');
+      setTimeout(() => window.location.href = 'index.html', 700);
+    }).catch(err => {
+      Spinner.hide();
+      Toast.show(err.message, 'error');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — The Aurelia</title>
+<meta name="description" content="Create a free Aurelia account to book faster and track your reservations.">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card fade-in-up">
+    <a href="index.html" class="brand" style="display:inline-block;margin-bottom:24px;">Aurelia<span>.</span></a>
+    <h1>Create your account</h1>
+    <p class="text-mute" style="margin-bottom:24px;">Book faster and keep track of every stay.</p>
+
+    <form class="form-grid" data-signup-form novalidate>
+      <div class="field-group">
+        <label for="su-name">Full Name <span class="req">*</span></label>
+        <input type="text" id="su-name" name="fullName" placeholder="Jordan Blake">
+        <span class="error-msg" data-error-for="fullName"></span>
+      </div>
+      <div class="field-group">
+        <label for="su-email">Email <span class="req">*</span></label>
+        <input type="email" id="su-email" name="email" placeholder="you@example.com">
+        <span class="error-msg" data-error-for="email"></span>
+      </div>
+      <div class="field-group">
+        <label for="su-password">Password <span class="req">*</span></label>
+        <input type="password" id="su-password" name="password" placeholder="At least 6 characters">
+        <span class="error-msg" data-error-for="password"></span>
+      </div>
+      <div class="field-group">
+        <label for="su-confirm">Confirm Password <span class="req">*</span></label>
+        <input type="password" id="su-confirm" name="confirmPassword" placeholder="Repeat your password">
+        <span class="error-msg" data-error-for="confirmPassword"></span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    <p class="auth-switch"><a href="index.html">&larr; Back to home</a></p>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/validation.js"></script>
+<script>
+  bindFormValidation(document.querySelector('[data-signup-form]'), {
+    fullName: [{ test: v => Validate.required(v) && Validate.minLength(v, 3), message: 'Please enter your full name.' }],
+    email: [{ test: v => Validate.required(v) && Validate.email(v), message: 'Enter a valid email address.' }],
+    password: [{ test: Validate.password, message: 'Password must be at least 6 characters.' }],
+    confirmPassword: [{ test: (v, f) => Validate.match(v, f.elements['password'].value), message: 'Passwords do not match.' }]
+  }, (data) => {
+    Spinner.show();
+    HotelAPI.signup({ fullName: data.fullName, email: data.email, password: data.password }).then(user => {
+      Spinner.hide();
+      localStorage.setItem(DB_KEYS.SESSION, JSON.stringify({ id: user.id, name: user.fullName, email: user.email }));
+      Toast.show('Account created — welcome to The Aurelia!', 'success');
+      setTimeout(() => window.location.href = 'index.html', 700);
+    }).catch(err => {
+      Spinner.hide();
+      Toast.show(err.message, 'error');
+    });
+  });
+</script>
+</body>
+</html>

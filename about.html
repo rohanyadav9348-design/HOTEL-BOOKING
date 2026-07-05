@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — The Aurelia</title>
+<meta name="description" content="Learn the story behind The Aurelia, a family-run boutique hotel above the Santorini caldera since 1998.">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">Aurelia<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">&#9789;</button>
+      <span data-auth-slot><a href="login.html" class="btn btn-outline btn-sm">Login</a></span>
+      <button class="hamburger nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <button class="close-menu" aria-label="Close menu">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="rooms.html">Rooms</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html">Login</a>
+</div>
+
+<section class="page-header">
+  <div class="container">
+    <span class="breadcrumb">Home / About</span>
+    <h1>A house on the caldera, kept by one family.</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div data-reveal>
+      <img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?w=900&q=80" alt="The Aurelia founders on the terrace">
+    </div>
+    <div data-reveal>
+      <span class="eyebrow">Our Story</span>
+      <h2 style="font-size:clamp(2.6rem,4vw,3.8rem);margin-block:14px;">Built stone by stone, one room at a time.</h2>
+      <p style="color:var(--text-mute-light);font-size:1.7rem;margin-bottom:16px;">In 1998, Ilias and Sofia Papadaki converted a single cave-house on the northern cliff of Oia into three guest rooms. Twenty-six years later, The Aurelia has grown to twenty-two rooms — carved gradually into the rock rather than built up from it — but the running of the house has stayed the same: small enough that the person who checks you in is the person who remembers your name at breakfast.</p>
+      <p style="color:var(--text-mute-light);font-size:1.7rem;">Their daughter, Elena, now manages the hotel with the same instinct: fewer rooms, better mornings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--parchment-dim);">
+  <div class="container">
+    <div class="section-head center" style="margin-inline:auto;">
+      <span class="eyebrow">Amenities</span>
+      <h2>Everything a slow stay needs</h2>
+    </div>
+    <div class="room-grid">
+      <div class="form-card" data-reveal>
+        <div style="font-size:3rem;margin-bottom:12px;">&#127869;</div>
+        <h3 style="font-size:2rem;margin-bottom:8px;">Infinity Pool</h3>
+        <p class="text-mute">Cliffside pool open sunrise to midnight, heated through the shoulder season.</p>
+      </div>
+      <div class="form-card" data-reveal data-reveal-delay="1">
+        <div style="font-size:3rem;margin-bottom:12px;">&#127860;</div>
+        <h3 style="font-size:2rem;margin-bottom:8px;">Cycladic Kitchen</h3>
+        <p class="text-mute">Breakfast and dinner built around what came off the boats that morning.</p>
+      </div>
+      <div class="form-card" data-reveal data-reveal-delay="2">
+        <div style="font-size:3rem;margin-bottom:12px;">&#128715;</div>
+        <h3 style="font-size:2rem;margin-bottom:8px;">Cave Spa</h3>
+        <p class="text-mute">A single treatment room, carved into the original 1998 cave-house.</p>
+      </div>
+      <div class="form-card" data-reveal>
+        <div style="font-size:3rem;margin-bottom:12px;">&#9971;</div>
+        <h3 style="font-size:2rem;margin-bottom:8px;">Private Sailing</h3>
+        <p class="text-mute">Half and full-day catamaran trips around the caldera, arranged at the front desk.</p>
+      </div>
+      <div class="form-card" data-reveal data-reveal-delay="1">
+        <div style="font-size:3rem;margin-bottom:12px;">&#128663;</div>
+        <h3 style="font-size:2rem;margin-bottom:8px;">Airport Transfers</h3>
+        <p class="text-mute">Private car service to and from Santorini airport or the old port.</p>
+      </div>
+      <div class="form-card" data-reveal data-reveal-delay="2">
+        <div style="font-size:3rem;margin-bottom:12px;">&#128021;</div>
+        <h3 style="font-size:2rem;margin-bottom:8px;">Wine Cellar</h3>
+        <p class="text-mute">A small library of Assyrtiko from vineyards you can see from the terrace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center" style="margin-inline:auto;">
+      <span class="eyebrow">The People</span>
+      <h2>Who's looking after you</h2>
+    </div>
+    <div class="room-grid">
+      <div class="center" data-reveal>
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Elena Papadaki" style="border-radius:50%;width:140px;height:140px;object-fit:cover;margin-inline:auto;">
+        <h3 style="margin-top:16px;font-size:2rem;">Elena Papadaki</h3>
+        <p class="text-mute">General Manager</p>
+      </div>
+      <div class="center" data-reveal data-reveal-delay="1">
+        <img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?w=400&q=80" alt="Nikos Vardas" style="border-radius:50%;width:140px;height:140px;object-fit:cover;margin-inline:auto;">
+        <h3 style="margin-top:16px;font-size:2rem;">Nikos Vardas</h3>
+        <p class="text-mute">Head Chef</p>
+      </div>
+      <div class="center" data-reveal data-reveal-delay="2">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80" alt="Marina Kostas" style="border-radius:50%;width:140px;height:140px;object-fit:cover;margin-inline:auto;">
+        <h3 style="margin-top:16px;font-size:2rem;">Marina Kostas</h3>
+        <p class="text-mute">Guest Relations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--parchment-dim);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Find Us</span>
+      <h2>Perched above Oia</h2>
+    </div>
+    <iframe class="map-embed" loading="lazy" src="https://www.google.com/maps?q=Oia,Santorini,Greece&output=embed" title="Map to The Aurelia Hotel"></iframe>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> The Aurelia Hotel. All rights reserved.</span>
+      <a href="contact.html">Get in touch</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">&#8593;</button>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
